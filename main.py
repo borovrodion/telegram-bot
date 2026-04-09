@@ -1,16 +1,23 @@
-# This is a sample Python script.
+from telegram import Update
+from telegram.ext import ApplicationBuilder, CommandHandler, MessageHandler, ContextTypes, filters
 
-# Press Shift+F10 to execute it or replace it with your code.
-# Press Double Shift to search everywhere for classes, files, tool windows, actions, and settings.
+TOKEN = "8476618316:AAGY-CNnsHxneE0SfuzLw21WphTmktiyJS0"
 
+async def start(update: Update, context: ContextTypes.DEFAULT_TYPE):
+    await update.message.reply_text("Привіт! Я твій бот 🤖")
 
-def print_hi(name):
-    # Use a breakpoint in the code line below to debug your script.
-    print(f'Hi, {name}')  # Press Ctrl+F8 to toggle the breakpoint.
+async def echo(update: Update, context: ContextTypes.DEFAULT_TYPE):
+    user_text = update.message.text
+    await update.message.reply_text(f"Ти написав: {user_text}")
 
+def main():
+    app = ApplicationBuilder().token(TOKEN).build()
 
-# Press the green button in the gutter to run the script.
-if __name__ == '__main__':
-    print_hi('PyCharm')
+    app.add_handler(CommandHandler("start", start))
+    app.add_handler(MessageHandler(filters.TEXT & ~filters.COMMAND, echo))
 
-# See PyCharm help at https://www.jetbrains.com/help/pycharm/
+    print("Бот запущений...")
+    app.run_polling()
+
+if __name__ == "__main__":
+    main()
